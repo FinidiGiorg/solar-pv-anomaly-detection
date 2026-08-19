@@ -6,7 +6,8 @@
 
 ## 📊 Dashboard — Start here
 
-> Open **[`entregables/cuadro_mando_fv.html`](entregables/cuadro_mando_fv.html)** in your browser for the full interactive results: KPIs, findings per analysis block, inverter ranking and recommended action plan.
+> **[👉 Ver dashboard interactivo](https://finidigiorg.github.io/solar-pv-anomaly-detection/entregables/cuadro_mando_fv.html)**  
+> KPIs, findings per analysis block, inverter ranking and recommended action plan.
 
 ---
 
