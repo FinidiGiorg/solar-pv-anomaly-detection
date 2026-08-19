@@ -1,0 +1,15 @@
+# Datos intermedios / procesados
+datos/intermedios/*.pkl
+datos/intermedios/*.pickle
+datos/intermedios/*.parquet
+datos/intermedios/_tmp*
+
+# Entornos Python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

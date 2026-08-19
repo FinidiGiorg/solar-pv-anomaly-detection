@@ -1,0 +1,14 @@
+---
+description: Convenciones para notebooks Python del Caso 2 fotovoltaico
+globs: Notebooks/**/*.ipynb
+alwaysApply: false
+---
+
+# Notebooks Caso 2
+
+- Datos brutos: `Datos/brutos/` (mayúsculas) o `datos/brutos/`.
+- Tablón preparado: `Datos/intermedios/tablon_analitico_preparado.pkl` o reconstruir vía `_utilidades.cargar_datos()`.
+- Corregir **P1 DC** (`potencia_dc_kw / 10`) antes de comparar plantas.
+- Agregar irradiación con **capa meteo** (no inflar por número de inversores).
+- Secciones: contexto → una pregunta semilla por bloque → gráfico → interpretación → hallazgos.
+- No interpolar gaps masivos; documentar días/inversores con huecos.

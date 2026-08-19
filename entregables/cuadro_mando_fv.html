@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cuadro de Mando — Plantas Solares FV</title>
+<style>
+  :root {
+    --azul:    #1d4ed8;
+    --azul-cl: #eff6ff;
+    --verde:   #16a34a;
+    --verde-cl:#f0fdf4;
+    --naranja: #ea580c;
+    --naran-cl:#fff7ed;
+    --rojo:    #dc2626;
+    --rojo-cl: #fef2f2;
+    --amarillo:#ca8a04;
+    --amar-cl: #fefce8;
+    --gris:    #6b7280;
+    --border:  #e5e7eb;
+    --txt:     #111827;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: #f3f4f6;
+    color: var(--txt);
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  header {
+    background: linear-gradient(135deg, #14532d 0%, #16a34a 100%);
+    color: #fff;
+    padding: 32px 40px 28px;
+  }
+  header h1 { font-size: 1.9rem; font-weight: 700; margin-bottom: 6px; }
+  header p  { opacity: .85; font-size: .95rem; }
+  header .meta { margin-top: 14px; display: flex; gap: 24px; flex-wrap: wrap; }
+  header .meta span {
+    background: rgba(255,255,255,.15);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: .85rem;
+  }
+  nav {
+    background:#fff;
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; gap: 4px; overflow-x: auto;
+  }
+  nav a {
+    display: inline-block;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: var(--gris);
+    font-size: .85rem;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  nav a:hover { color: var(--verde); border-bottom-color: var(--verde); }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 40px 60px; }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  .kpi {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    border-top: 4px solid var(--verde);
+  }
+  .kpi.red    { border-top-color: var(--rojo); }
+  .kpi.orange { border-top-color: var(--naranja); }
+  .kpi.yellow { border-top-color: var(--amarillo); }
+  .kpi.blue   { border-top-color: var(--azul); }
+  .kpi-label  { font-size: .78rem; color: var(--gris); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .kpi-value  { font-size: 1.7rem; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .kpi-note   { font-size: .78rem; color: var(--gris); }
+
+  section { margin-bottom: 40px; }
+  section h2 {
+    font-size: 1.2rem; font-weight: 700;
+    color: #14532d;
+    border-left: 4px solid var(--verde);
+    padding-left: 12px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+  .card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width:680px){ .two-col { grid-template-columns: 1fr; } }
+
+  .finding { background: var(--azul-cl); border: 1px solid #bfdbfe; border-radius: 8px; padding: 14px 16px; }
+  .finding strong { display: block; margin-bottom: 6px; color: var(--azul); font-size: .82rem; text-transform: uppercase; }
+  .action  { background: var(--verde-cl); border: 1px solid #bbf7d0; border-radius: 8px; padding: 14px 16px; }
+  .action strong { display: block; margin-bottom: 6px; color: var(--verde); font-size: .82rem; text-transform: uppercase; }
+  .alert   { background: var(--rojo-cl); border: 1px solid #fecaca; border-radius: 8px; padding: 14px 16px; }
+  .alert strong { display: block; margin-bottom: 6px; color: var(--rojo); font-size: .82rem; text-transform: uppercase; }
+  .warning { background: var(--naran-cl); border: 1px solid #fed7aa; border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: .9rem; }
+  .warning strong { color: var(--naranja); }
+  .info    { background: var(--amar-cl); border: 1px solid #fde68a; border-radius: 8px; padding: 14px 16px; margin-top: 12px; font-size: .9rem; }
+  .info strong { color: var(--amarillo); }
+
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th { background: #f1f5f9; text-align: left; padding: 10px 14px; font-weight: 600; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .data-table td:nth-child(n+3) { text-align: right; font-variant-numeric: tabular-nums; }
+  .data-table th:nth-child(n+3) { text-align: right; }
+  .hl   { font-weight: 700; color: var(--azul); }
+  .hl-r { font-weight: 700; color: var(--rojo); }
+  .hl-g { font-weight: 700; color: var(--verde); }
+  .hl-o { font-weight: 700; color: var(--naranja); }
+
+  .badge { display: inline-block; font-size: .74rem; font-weight: 600; padding: 2px 9px; border-radius: 99px; text-transform: uppercase; }
+  .badge-crit { background:#fee2e2; color:#b91c1c; }
+  .badge-med  { background:#fef9c3; color:#92400e; }
+  .badge-ok   { background:#d1fae5; color:#065f46; }
+
+  .inverter-list { font-family: monospace; font-size: .85rem; line-height: 1.8; }
+
+  footer { text-align: center; font-size: .8rem; color: var(--gris); padding: 20px 0; border-top: 1px solid var(--border); margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>☀️ Cuadro de Mando — Plantas Solares Fotovoltaicas</h1>
+  <p>Análisis de anomalías en P1 y P2 · Decisión de desplazamiento de ingenieros</p>
+  <div class="meta">
+    <span>📅 Periodo: 15/05/2020 → 17/06/2020</span>
+    <span>⚡ 2 plantas · 22 inversores c/u</span>
+    <span>📊 136.472 registros (tramos 15 min)</span>
+    <span>📡 1 sensor meteo por planta</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#veredicto">Veredicto</a>
+  <a href="#kpis">KPIs</a>
+  <a href="#irradiacion">Irradiación</a>
+  <a href="#plantas">Plantas</a>
+  <a href="#dc">Generación DC</a>
+  <a href="#ac">Generación AC</a>
+  <a href="#sensores">Sensores</a>
+  <a href="#inversores">Inversores</a>
+  <a href="#accion">Plan de acción</a>
+</nav>
+
+<main>
+
+<!-- ══ VEREDICTO EJECUTIVO ══════════════════════════════════ -->
+<section id="veredicto">
+  <h2>Veredicto ejecutivo — ¿Desplazar ingenieros?</h2>
+  <div class="card" style="border-left: 6px solid var(--rojo);">
+    <h3>✅ Sí. Visita a Planta P2 — no a P1</h3>
+    <p>El diagnóstico remoto ya acota el equipo y el turno horario. La conversión DC→AC es correcta en ambas plantas (eficiencia ~97,7 %). El problema está en el <strong>lado DC de P2</strong>: 3.758 eventos con sol e irradiación normal y potencia DC = 0. No es meteorología ni sensor. Es indisponibilidad operativa de inversores.</p>
+    <br>
+    <table>
+      <tr><th>Pregunta clave</th><th>P1</th><th>P2</th><th>Implicación</th></tr>
+      <tr><td>¿Irradiación suficiente?</td><td class="hl-g">✔ 21,4 Wh/m²/día</td><td class="hl-g">✔ 22,3 Wh/m²/día</td><td>Recurso solar OK. No es el cielo.</td></tr>
+      <tr><td>¿DC responde al sol?</td><td class="hl-g">✔ r = 0,99</td><td class="hl-r">✘ r = 0,78 · 3.758 ceros</td><td>Fallo en lado DC de P2.</td></tr>
+      <tr><td>¿AC sigue a DC?</td><td class="hl-g">✔ r = 1,00 · efi 97,7 %</td><td class="hl-g">✔ r = 1,00 · efi 97,7 %</td><td>Conversión OK. No revisar inversores AC.</td></tr>
+      <tr><td>¿Datos fiables?</td><td>⚠ Huecos 20/21/29-may</td><td>⚠ 4 inversores 72 % cobertura</td><td>Usables para decidir. Sin interpolar.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ══ KPIS ══════════════════════════════════════════════════ -->
+<section id="kpis">
+  <h2>KPIs del periodo</h2>
+  <div class="kpi-grid">
+    <div class="kpi blue">
+      <div class="kpi-label">Registros totales</div>
+      <div class="kpi-value">136.472</div>
+      <div class="kpi-note">Tramos de 15 min · 34 días · 2 plantas</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">DC media P1 (con sol)</div>
+      <div class="kpi-value">647 kW</div>
+      <div class="kpi-note">Homogénea entre los 22 inversores</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-label">DC media P2 (con sol)</div>
+      <div class="kpi-value">524 kW</div>
+      <div class="kpi-note">−19 % vs P1 · alta dispersión entre inversores</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Eficiencia DC→AC</div>
+      <div class="kpi-value">97,7 %</div>
+      <div class="kpi-note">Igual en P1 y P2 cuando hay DC</div>
+    </div>
+    <div class="kpi red">
+      <div class="kpi-label">Eventos sol + DC=0 en P2</div>
+      <div class="kpi-value">3.758</div>
+      <div class="kpi-note">Frente a solo 63 en P1 · crónico en 32/34 días</div>
+    </div>
+    <div class="kpi orange">
+      <div class="kpi-label">Inversores críticos P2</div>
+      <div class="kpi-value">4–6</div>
+      <div class="kpi-note">Con >20 % tramos en cero durante horas de sol</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Irradiación diaria P1/P2</div>
+      <div class="kpi-value">21,4 / 22,3</div>
+      <div class="kpi-note">Wh/m² · media 34 días · similar en ambas</div>
+    </div>
+    <div class="kpi yellow">
+      <div class="kpi-label">4 inversores P2 silenciosos</div>
+      <div class="kpi-value">72 % cob.</div>
+      <div class="kpi-note">mqwcsP2, IQ2d7w, xMbIug, NgDl19 · 21–28 may</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IRRADIACIÓN ════════════════════════════════════════════ -->
+<section id="irradiacion">
+  <h2>Bloque 1 — Irradiación y sensores meteorológicos</h2>
+  <div class="card">
+    <h3>Estadísticas de irradiación diaria (Wh/m²)</h3>
+    <table class="data-table">
+      <tr><th>Planta</th><th>Días</th><th>Media</th><th>Desv.</th><th>Mín.</th><th>Máx.</th></tr>
+      <tr><td>P1</td><td>34</td><td>21,4</td><td>3,4</td><td class="hl-o">15,3</td><td>27,2</td></tr>
+      <tr><td>P2</td><td>34</td><td>22,3</td><td>5,1</td><td class="hl-o">11,3</td><td>28,6</td></tr>
+    </table>
+  </div>
+  <div class="two-col">
+    <div class="finding">
+      <strong>🔍 Hallazgo</strong>
+      El recurso solar es suficiente y con ciclo diario normal (noche ≈ 0, pico ~12h). P2 recibe un ~5 % más de sol que P1. Los días bajos (18-may P1; 11-12 jun ambas; 17-jun P2) son clima, no fallo de planta. Correlación diaria P1-P2 = 0,61 (climas parecidos, no idénticos).
+    </div>
+    <div class="finding">
+      <strong>🔍 Sensores: 10/10 checks físicos</strong>
+      Temperatura módulo sigue a la irradiación con R² = 0,977 (P1) y 0,980 (P2). ΔT módulo-aire con sol: +13,6 °C (P1) / +11,4 °C (P2). Sin sol: −1,7 / −1,2 °C. Histéresis mañana/tarde confirmada. Piranómetros usables.
+    </div>
+  </div>
+  <div class="info">
+    <strong>✅ Conclusión:</strong> el problema anómalo <strong>no está en el cielo ni en el termómetro</strong>. Hay que mirar plantas, DC y AC.
+  </div>
+</section>
+
+<!-- ══ PLANTAS ════════════════════════════════════════════════ -->
+<section id="plantas">
+  <h2>Bloque 2 — Comparativa de plantas</h2>
+  <div class="card">
+    <h3>KPIs por planta</h3>
+    <table class="data-table">
+      <tr><th>Métrica</th><th>P1</th><th>P2</th><th>Diferencia</th></tr>
+      <tr><td>Nº inversores</td><td>22</td><td>22</td><td>Igual</td></tr>
+      <tr><td>Registros</td><td>68.774</td><td>67.698</td><td>−1 %</td></tr>
+      <tr><td>DC media (kW)</td><td class="hl-g">314,7</td><td class="hl-r">246,7</td><td class="hl-r">−22 %</td></tr>
+      <tr><td>AC media (kW)</td><td class="hl-g">307,8</td><td class="hl-r">241,3</td><td class="hl-r">−22 %</td></tr>
+      <tr><td>Eficiencia media (con carga)</td><td>97,72 %</td><td>97,68 %</td><td>Igual</td></tr>
+      <tr><td>CV entre inversores (DC)</td><td class="hl-g">3 %</td><td class="hl-r">13 %</td><td>P2 muy dispersa</td></tr>
+    </table>
+  </div>
+  <div class="two-col">
+    <div class="finding">
+      <strong>🔍 Hallazgo</strong>
+      P1 es homogénea: DC media por inversor 283–327 kW, CV del 3 %. P2 es dispersa: 173–286 kW, CV del 13 %. El gap de −22 % en DC y AC <strong>no viene de la eficiencia</strong> (igual en ambas) sino de que muchos inversores de P2 reportan cero con sol presente.
+    </div>
+    <div class="alert">
+      <strong>⚠️ Implicación</strong>
+      El problema está en P2, en la <strong>captación DC</strong> (paneles, strings o inversor lado DC). La conversión AC no tiene brecha. No justifica visita a P1.
+    </div>
+  </div>
+</section>
+
+<!-- ══ DC ══════════════════════════════════════════════════════ -->
+<section id="dc">
+  <h2>Bloque 3 — Generación DC</h2>
+  <div class="card">
+    <h3>Correlación irradiación → DC y fallos detectados</h3>
+    <table class="data-table">
+      <tr><th>Planta</th><th>r(Irr, DC)</th><th>DC media con sol</th><th>dc_por_irr mediana</th><th>CV dc_por_irr</th><th>Eventos sol + DC=0</th></tr>
+      <tr><td>P1</td><td class="hl-g">0,989</td><td>647 kW</td><td>1.392</td><td class="hl-g">10 %</td><td class="hl-g">63 (9 inversores, 7 días)</td></tr>
+      <tr><td>P2</td><td class="hl-r">0,781</td><td>524 kW</td><td>1.395</td><td class="hl-r">41 %</td><td class="hl-r">3.758 (22 inversores, 32 días)</td></tr>
+    </table>
+  </div>
+  <div class="two-col">
+    <div class="finding">
+      <strong>🔍 Hallazgo</strong>
+      La mediana de dc_por_irr es igual (~1.392–1.395): cuando los inversores de P2 producen, producen igual que P1. El problema son los <strong>ceros</strong>: 3.758 eventos con irradiación > 0,2 Wh/m² y DC ≤ 0,1 kW en P2 frente a 63 en P1. Los fallos se concentran en horas de pico (10–14h).
+    </div>
+    <div class="alert">
+      <strong>⚠️ Hipótesis principal</strong>
+      <strong>Paneles, strings o MPPT del inversor en P2</strong>. Posible disparo de protecciones a pico de sol. Cuando hay DC, el inversor convierte bien. El AC cae porque el DC ya es cero.
+    </div>
+  </div>
+</section>
+
+<!-- ══ AC ══════════════════════════════════════════════════════ -->
+<section id="ac">
+  <h2>Bloque 4 — Generación AC y eficiencia</h2>
+  <div class="card">
+    <h3>Eficiencia de conversión DC → AC (solo con DC > 0,1 kW)</h3>
+    <table class="data-table">
+      <tr><th>Planta</th><th>r(DC, AC)</th><th>Eficiencia media</th><th>Eficiencia mediana</th><th>Mín.</th><th>Efi &lt; 80 %</th><th>DC>1 y AC=0</th></tr>
+      <tr><td>P1</td><td>1,00</td><td class="hl-g">97,72 %</td><td>97,85 %</td><td>95,55 %</td><td class="hl-g">0</td><td class="hl-g">0</td></tr>
+      <tr><td>P2</td><td>1,00</td><td class="hl-g">97,68 %</td><td>97,84 %</td><td>91,28 %</td><td class="hl-g">0</td><td class="hl-g">0</td></tr>
+    </table>
+  </div>
+  <div class="two-col">
+    <div class="finding">
+      <strong>🔍 Hallazgo</strong>
+      La conversión es lineal y casi perfecta en ambas plantas. Cero lecturas con eficiencia &lt; 80 %. Los ceros de AC coinciden exactamente con los ceros de DC: no hay inversor que reciba DC y no entregue AC. El perfil horario de AC en P2 se hunde al mediodía porque ya no hay DC, no porque el inversor falle en la conversión.
+    </div>
+    <div class="action">
+      <strong>✅ Conclusión</strong>
+      <strong>No desplazar ingenieros a revisar la conversión AC.</strong> Si se va a campo, es por el lado DC de P2. La fase de conversión no tiene problema.
+    </div>
+  </div>
+</section>
+
+<!-- ══ SENSORES Y CALIDAD ══════════════════════════════════════ -->
+<section id="sensores">
+  <h2>Bloque 5 — Calidad de dato y sensores</h2>
+  <div class="card">
+    <h3>Cobertura temporal por dataset</h3>
+    <table class="data-table">
+      <tr><th>Dataset</th><th>Días completos</th><th>Días con huecos</th><th>Tramos faltantes</th><th>Cobertura</th></tr>
+      <tr><td>P1 Generación</td><td>24 / 34</td><td class="hl-r">10</td><td class="hl-r">106</td><td class="hl-o">70,6 %</td></tr>
+      <tr><td>P2 Generación</td><td>29 / 34</td><td>5</td><td>5</td><td class="hl-g">85,3 %</td></tr>
+      <tr><td>P1 Sensores</td><td>26 / 34</td><td class="hl-o">8</td><td class="hl-o">82</td><td class="hl-o">76,5 %</td></tr>
+      <tr><td>P2 Sensores</td><td>29 / 34</td><td>5</td><td>5</td><td class="hl-g">85,3 %</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Inversores con cobertura reducida en P2</h3>
+    <table>
+      <tr><th>Inversor</th><th>Registros observados</th><th>Registros esperados</th><th>Cobertura</th><th>Periodo silencioso</th></tr>
+      <tr><td><code>mqwcsP2rE7J0TFp</code></td><td>2.355</td><td>3.264</td><td class="hl-r">72,2 %</td><td>21–28 may</td></tr>
+      <tr><td><code>IQ2d7wF4YD8zU1Q</code></td><td>2.355</td><td>3.264</td><td class="hl-r">72,2 %</td><td>21–28 may</td></tr>
+      <tr><td><code>xMbIugepa2P7lBB</code></td><td>2.355</td><td>3.264</td><td class="hl-r">72,2 %</td><td>21–28 may</td></tr>
+      <tr><td><code>NgDl19wMapZy17u</code></td><td>2.355</td><td>3.264</td><td class="hl-r">72,2 %</td><td>21–28 may</td></tr>
+    </table>
+  </div>
+  <div class="warning">
+    <strong>⚠️ Regla:</strong> no rellenar huecos automáticamente. En P2 los huecos por inversor <em>pueden ser</em> la anomalía. No usar <code>energia_diaria_kwh</code> como prueba de fallo (contiene acumulados que caen a mitad de día = artefacto de reset, no de potencia).
+  </div>
+</section>
+
+<!-- ══ INVERSORES PRIORITARIOS ════════════════════════════════ -->
+<section id="inversores">
+  <h2>Ranking de inversores a inspeccionar en P2</h2>
+  <div class="card">
+    <table>
+      <tr><th>Prioridad</th><th>Inversor</th><th>DC media (kW)</th><th>Eficiencia media</th><th>% tramos DC=0 con sol</th><th>Score riesgo</th><th>Acción</th></tr>
+      <tr>
+        <td><span class="badge badge-crit">1</span></td>
+        <td class="inverter-list">LYwnQax7tkwH5Cb</td>
+        <td>479,5</td><td>98,48 %</td>
+        <td class="hl-r">26,2 %</td><td class="hl-r">52,4</td>
+        <td>Revisar strings / MPPT</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-crit">2</span></td>
+        <td class="inverter-list">Et9kgGMDl729KT4</td>
+        <td>461,0</td><td>98,49 %</td>
+        <td class="hl-r">25,7 %</td><td class="hl-r">51,4</td>
+        <td>Revisar strings / MPPT</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-crit">3</span></td>
+        <td class="inverter-list">Quc1TzYxW2pYoWX</td>
+        <td>424,8</td><td>98,47 %</td>
+        <td class="hl-r">23,5 %</td><td class="hl-r">47,0</td>
+        <td>Menor DC de P2 — revisar paneles</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-crit">4</span></td>
+        <td class="inverter-list">rrq4fwE8jgrTyWY</td>
+        <td>514,7</td><td>98,39 %</td>
+        <td class="hl-o">22,0 %</td><td class="hl-o">44,0</td>
+        <td>Revisar strings / MPPT</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-med">5</span></td>
+        <td class="inverter-list">81aHJ1q11NBPMrL</td>
+        <td>572,8</td><td>98,31 %</td>
+        <td class="hl-o">20,1 %</td><td class="hl-o">40,2</td>
+        <td>2º anillo</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-med">6</span></td>
+        <td class="inverter-list">q49J1IKaHRwDQnt</td>
+        <td>558,5</td><td>98,32 %</td>
+        <td class="hl-o">19,7 %</td><td class="hl-o">39,4</td>
+        <td>2º anillo</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-ok">—</span></td>
+        <td class="inverter-list">mqwcsP2 / IQ2d7w / xMbIug / NgDl19</td>
+        <td>Por encima mediana cuando reportan</td><td>—</td>
+        <td>Silencio 21–28 may</td><td>—</td>
+        <td>Verificar SCADA / telemetría</td>
+      </tr>
+    </table>
+  </div>
+  <div class="info">
+    <strong>ℹ️ Límite de granularidad:</strong> el dato llega hasta inversor, no hasta array, panel ni módulo. El campo debe bajar a string para identificar el componente físico.
+  </div>
+</section>
+
+<!-- ══ PLAN DE ACCIÓN ══════════════════════════════════════════ -->
+<section id="accion">
+  <h2>Plan de acción</h2>
+  <div class="card">
+    <table>
+      <tr><th>#</th><th>Acción</th><th>Dónde</th><th>Turno prioritario</th><th>Urgencia</th></tr>
+      <tr>
+        <td>1</td>
+        <td><strong>Visita a P2.</strong> Inspección física de inversores LYwnQax, Et9kgGM, Quc1TzY y rrq4fwE. Revisar strings, MPPT, fusibles y protecciones de disparo en lado DC.</td>
+        <td>Planta P2</td>
+        <td>10–14h (horas de pico)</td>
+        <td><span class="badge badge-crit">Crítica</span></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td><strong>Verificar SCADA P2</strong> para los 4 inversores silenciosos (mqwcsP2, IQ2d7w, xMbIug, NgDl19). El silencio del 21–28 may puede ser parada programada o fallo de telemetría.</td>
+        <td>Remoto / SCADA</td>
+        <td>Antes de la visita</td>
+        <td><span class="badge badge-crit">Crítica</span></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td><strong>No intervenir en P1</strong> por anomalías de producción. Huecos 20/21/29-may son de logging de planta. CV de DC entre inversores = 3 % (normal).</td>
+        <td>P1</td>
+        <td>—</td>
+        <td><span class="badge badge-ok">No urgente</span></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td><strong>Corregir escala DC de P1</strong> en el pipeline de datos (factor ÷10) antes de comparar métricas entre plantas en futuros informes.</td>
+        <td>Datos / ETL</td>
+        <td>—</td>
+        <td><span class="badge badge-med">Preventiva</span></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td><strong>No interpolar huecos de P2</strong>. Los gaps de inversor pueden ser la señal de anomalía, no ruido de dato.</td>
+        <td>Pipeline</td>
+        <td>—</td>
+        <td><span class="badge badge-med">Preventiva</span></td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+</main>
+<footer>
+  Caso 2 · Plantas Solares Fotovoltaicas · Dataset Kaggle Solar Power Generation · May–Jun 2020 · Notebooks 00–06
+</footer>
+</body>
+</html>

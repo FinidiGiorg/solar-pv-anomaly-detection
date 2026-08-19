@@ -1,0 +1,195 @@
+{
+  "resumen_datasets": {
+    "p1g": {
+      "filas": 68778,
+      "cols": [
+        "fecha_hora",
+        "id_planta",
+        "id_inversor",
+        "potencia_dc_kw",
+        "potencia_ac_kw",
+        "energia_diaria_kwh",
+        "energia_total_kwh"
+      ],
+      "inicio": "2020-05-15 00:00:00",
+      "fin": "2020-06-17 23:45:00",
+      "dias": 34,
+      "nulos": {},
+      "dup_filas": 0,
+      "dup_clave": 0
+    },
+    "p2g": {
+      "filas": 67698,
+      "cols": [
+        "fecha_hora",
+        "id_planta",
+        "id_inversor",
+        "potencia_dc_kw",
+        "potencia_ac_kw",
+        "energia_diaria_kwh",
+        "energia_total_kwh"
+      ],
+      "inicio": "2020-05-15 00:00:00",
+      "fin": "2020-06-17 23:45:00",
+      "dias": 34,
+      "nulos": {},
+      "dup_filas": 0,
+      "dup_clave": 0
+    },
+    "p1s": {
+      "filas": 3182,
+      "cols": [
+        "fecha_hora",
+        "id_planta",
+        "id_sensor_meteorologico",
+        "temperatura_ambiente_c",
+        "temperatura_modulo_c",
+        "irradiacion_wh_m2"
+      ],
+      "inicio": "2020-05-15 00:00:00",
+      "fin": "2020-06-17 23:45:00",
+      "dias": 34,
+      "nulos": {},
+      "dup_filas": 0,
+      "dup_clave": 0
+    },
+    "p2s": {
+      "filas": 3259,
+      "cols": [
+        "fecha_hora",
+        "id_planta",
+        "id_sensor_meteorologico",
+        "temperatura_ambiente_c",
+        "temperatura_modulo_c",
+        "irradiacion_wh_m2"
+      ],
+      "inicio": "2020-05-15 00:00:00",
+      "fin": "2020-06-17 23:45:00",
+      "dias": 34,
+      "nulos": {},
+      "dup_filas": 0,
+      "dup_clave": 0
+    }
+  },
+  "conclusion": {
+    "periodo_comun": true,
+    "cobertura_sensores": {
+      "p1": {
+        "media_slots": 93.58823529411765,
+        "dias_incompletos": 8,
+        "peores": {
+          "2020-05-21": 28,
+          "2020-05-29": 17,
+          "2020-05-20": 16,
+          "2020-05-16": 8,
+          "2020-05-23": 6,
+          "2020-05-15": 3,
+          "2020-05-19": 3,
+          "2020-06-03": 1
+        }
+      },
+      "p2": {
+        "media_slots": 95.8529411764706,
+        "dias_incompletos": 5,
+        "peores": {
+          "2020-05-15": 1,
+          "2020-05-19": 1,
+          "2020-06-03": 1,
+          "2020-05-29": 1,
+          "2020-06-01": 1
+        }
+      }
+    },
+    "cobertura_inversores": {
+      "p1": {
+        "n_inversores": 22,
+        "cobertura_media": 95.78045454545453,
+        "cobertura_min": 95.1,
+        "peores_inv": [
+          {
+            "id_inversor": "YxYtjZvoooNbGkE",
+            "cobertura_pct": 95.1,
+            "n_faltan": 160
+          },
+          {
+            "id_inversor": "3PZuoBAID5Wc2HD",
+            "cobertura_pct": 95.53,
+            "n_faltan": 146
+          },
+          {
+            "id_inversor": "WRmjgnKYAwPKWDb",
+            "cobertura_pct": 95.53,
+            "n_faltan": 146
+          },
+          {
+            "id_inversor": "adLQvlD726eNBSB",
+            "cobertura_pct": 95.56,
+            "n_faltan": 145
+          },
+          {
+            "id_inversor": "1IF53ai7Xc0U56Y",
+            "cobertura_pct": 95.56,
+            "n_faltan": 145
+          },
+          {
+            "id_inversor": "zBIq5rxdHJRwDNY",
+            "cobertura_pct": 95.56,
+            "n_faltan": 145
+          }
+        ],
+        "dias_ts_bajos": {
+          "2020-05-16": 88,
+          "2020-05-20": 76,
+          "2020-05-21": 65,
+          "2020-05-23": 89,
+          "2020-05-29": 71
+        }
+      },
+      "p2": {
+        "n_inversores": 22,
+        "cobertura_media": 94.2790909090909,
+        "cobertura_min": 72.15,
+        "peores_inv": [
+          {
+            "id_inversor": "mqwcsP2rE7J0TFp",
+            "cobertura_pct": 72.15,
+            "n_faltan": 909
+          },
+          {
+            "id_inversor": "IQ2d7wF4YD8zU1Q",
+            "cobertura_pct": 72.15,
+            "n_faltan": 909
+          },
+          {
+            "id_inversor": "xMbIugepa2P7lBB",
+            "cobertura_pct": 72.15,
+            "n_faltan": 909
+          },
+          {
+            "id_inversor": "NgDl19wMapZy17u",
+            "cobertura_pct": 72.15,
+            "n_faltan": 909
+          },
+          {
+            "id_inversor": "4UPUqMRk7TRMgml",
+            "cobertura_pct": 97.89,
+            "n_faltan": 69
+          },
+          {
+            "id_inversor": "oZ35aAeoifZaQzV",
+            "cobertura_pct": 97.89,
+            "n_faltan": 69
+          }
+        ],
+        "dias_ts_bajos": {}
+      }
+    },
+    "escala_dc": {
+      "dc_mediana_p1_acgt1": 5970.0,
+      "dc_mediana_p2_acgt1": 480.6099999999999,
+      "ratio_p1_p2": 12.42171407170055,
+      "hipotesis_decimal": false
+    },
+    "veredicto": "Los datos SON USABLES para detectar anomalías, pero con tres limitaciones claras: (1) huecos temporales en P1 (20/21/29-may) en generación y sensores; (2) en P2 la generación tiene peor cobertura en inversores concretos; (3) potencia_dc_kw de P1 está ~10x respecto a P2 (corrimiento decimal) y debe dividirse por 10 antes de comparar. No hay nulos relevantes ni temperaturas/irradiación imposibles. Los gaps NO deben rellenarse a ciegas: pueden ser señal operativa."
+  }
+}

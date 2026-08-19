@@ -1,0 +1,14 @@
+---
+description: Usar la base de conocimiento docs/kb antes de analizar el Caso 2 FV
+alwaysApply: true
+---
+
+# Base de conocimiento (Caso 2)
+
+Antes de analizar datos o redactar conclusiones en este proyecto:
+
+1. Consultar `docs/kb/00-indice.md` y el documento del bloque que toque.
+2. Aplicar siempre `docs/kb/04-convenciones-calidad-datos.md`.
+3. Material importado desde Hermes va en `docs/kb/hermes/` — leerlo si existe.
+
+Los **skills** (`.cursor/skills/`) indican el flujo; los **documentos** (`docs/kb/`) guardan el contenido. No duplicar la KB entera en rules.
